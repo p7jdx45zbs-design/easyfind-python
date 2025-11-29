@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Comparison Results</h2>
+  {% if results %}
+    <ul>
+    {% for r in results %}
+      <li>
+        <strong>{{ r.item.title }} ({{ r.item.status }})</strong><br>
+        Distance: {{ r.distance }}<br>
+        <img src="/uploads/{{ r.image.filename }}" style="max-width:200px">
+      </li>
+    {% endfor %}
+    </ul>
+  {% else %}
+    <p>No matches found.</p>
+  {% endif %}
+  <p><a href="/dashboard?user_id={{ user_id }}">Back to dashboard</a></p>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+  <p><a href="/upload?user_id={{ user_id }}">Report item</a></p>
+  <h2>Recent items</h2>
+  <ul>
+  {% for it in items %}
+    <li><a href="/item/{{ it.id }}?user_id={{ user_id }}">{{ it.title }} ({{ it.status }})</a></li>
+  {% endfor %}
+  </ul>
+  <h3>Quick compare</h3>
+  <form method="post" action="/compare" enctype="multipart/form-data">
+    <input type="hidden" name="user_id" value="{{ user_id }}">
+    <input type="file" name="file" accept="image/*" required>
+    <button type="submit">Compare</button>
+  </form>
+{% endblock %}

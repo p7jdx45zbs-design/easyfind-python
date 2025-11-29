@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>{{ item.title }}</h2>
+  <p>{{ item.description }}</p>
+  <p>Status: {{ item.status }}</p>
+  <h3>Images</h3>
+  <ul>
+  {% for img in item.images %}
+    <li><img src="/uploads/{{ img.filename }}" alt="" style="max-width:200px"></li>
+  {% endfor %}
+  </ul>
+  <p><a href="/dashboard?user_id={{ user_id }}">Back</a></p>
+{% endblock %}

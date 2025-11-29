@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Report an item</h2>
+  <form method="post" action="/upload" enctype="multipart/form-data">
+    <input type="hidden" name="user_id" value="{{ user_id }}">
+    <label>Title: <input name="title" required></label><br>
+    <label>Description: <textarea name="description"></textarea></label><br>
+    <label>Category: <input name="category"></label><br>
+    <label>Status:
+      <select name="status">
+        <option value="lost">Lost</option>
+        <option value="found">Found</option>
+      </select>
+    </label><br>
+    <label>Image: <input type="file" name="file" accept="image/*" required></label><br>
+    <button type="submit">Submit</button>
+  </form>
+{% endblock %}
